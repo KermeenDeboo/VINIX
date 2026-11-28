@@ -1,0 +1,125 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Secure Login System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="brand">
+            SECURE<span>LOGIN</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}" class="nav-button">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Registration Panel -->
+    <main class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Create Your Account</h1>
+            <p>
+                Begin your journey with secure and protected access.
+            </p>
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="auth-content">
+
+            <!-- Registration Form -->
+            <form method="POST" action="{% url 'register' %}" class="auth-form">
+
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Security Information -->
+            <section class="auth-side">
+
+                <div class="auth-side-item">
+                    <strong>01.</strong> Secure Account Creation
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>02.</strong> Password Protection
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>03.</strong> Private User Sessions
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="auth-links">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in here</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>© 2026 Secure Login System</span>
+        <span>Secure Access • Protected Identity</span>
+    </footer>
+
+</body>
+</html>

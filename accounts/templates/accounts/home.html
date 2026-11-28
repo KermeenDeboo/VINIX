@@ -1,0 +1,107 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System | Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="brand">
+            SECURE<span>LOGIN</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'login' %}">Sign In</a>
+            <a href="{% url 'register' %}" class="nav-button">
+                Get Started
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Landing Panel -->
+    <main class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Your Security. Our Priority.</h1>
+
+            <p>
+                Experience secure, reliable and protected access
+                with our modern authentication system.
+            </p>
+        </div>
+
+        <div class="auth-content">
+
+            <!-- Introduction -->
+            <section class="auth-side">
+
+                <h2>Welcome to SecureLogin</h2>
+
+                <p>
+                    Your digital identity deserves strong protection.
+                    Our secure login system provides authenticated
+                    access and protected user sessions.
+                </p>
+
+                <div class="auth-links">
+                    <a href="{% url 'login' %}" class="auth-button">
+                        Sign In
+                    </a>
+
+                    <a href="{% url 'register' %}" class="auth-button">
+                        Create Account
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- Features -->
+            <section class="auth-side">
+
+                <h2>Built for Security</h2>
+
+                <div class="auth-side-item">
+                    <strong>01.</strong> Secure User Authentication
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>02.</strong> Password Hashing
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>03.</strong> Protected User Sessions
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>04.</strong> Access-Controlled Dashboard
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Closing Message -->
+        <div class="auth-links">
+            <p>
+                Security begins with a trusted login experience.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>© 2026 Secure Login System</span>
+        <span>Secure Access • Protected Identity</span>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Secure Login System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="brand">
+            SECURE<span>LOGIN</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-button">
+                    Logout
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="auth-card">
+
+        <div class="auth-heading">
+            <h1>Welcome, {{ user.username }}</h1>
+            <p>
+                Your secure account overview and security information.
+            </p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="auth-content">
+
+            <!-- Account Information -->
+            <section class="auth-side">
+
+                <h2>Account Overview</h2>
+
+                <div class="auth-side-item">
+                    <strong>Username:</strong> {{ user.username }}
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>Email:</strong> {{ user.email|default:"Not provided" }}
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>Joined:</strong> {{ user.date_joined|date:"d M Y" }}
+                </div>
+
+            </section>
+
+            <!-- Security Information -->
+            <section class="auth-side">
+
+                <h2>Security Overview</h2>
+
+                <div class="auth-side-item">
+                    <strong>01.</strong> Authenticated Session
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>02.</strong> Password Protected Account
+                </div>
+
+                <div class="auth-side-item">
+                    <strong>03.</strong> Protected Dashboard Access
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Account Status -->
+        <section class="auth-side">
+            <h2>Account Status</h2>
+
+            <div class="auth-side-item">
+                <strong>Status:</strong> Active
+            </div>
+
+            <div class="auth-side-item">
+                <strong>Access:</strong> Authenticated User
+            </div>
+        </section>
+
+        <!-- Logout -->
+        <div class="auth-links">
+            You are securely signed in.
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="auth-button">
+                    Sign Out Securely
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>© 2026 Secure Login System</span>
+        <span>Secure Access • Protected Identity</span>
+    </footer>
+
+</body>
+</html>
