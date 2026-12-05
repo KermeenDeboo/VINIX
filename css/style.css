@@ -1,0 +1,794 @@
+
+/* ==================================================
+   PASSWORDGUARD BRAND THEME
+   ================================================== */
+
+:root {
+    --blue: #8DB9F0;
+    --blue-dark: #6F9FD9;
+    --lavender: #E9E8F8;
+    --lavender-light: #F5F4FC;
+    --peach: #F5B69E;
+    --peach-dark: #E99D83;
+    --navy: #293D5C;
+    --muted: #65748C;
+    --white: #FFFFFF;
+    --border: rgba(255, 255, 255, 0.75);
+    --shadow: 0 15px 40px rgba(49, 76, 120, 0.12);
+}
+
+
+/* ==================================================
+   PAGE BACKGROUND
+   ================================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+.stApp {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #8DB9F0 0%,
+            #A5C5EF 50%,
+            #91B9E9 100%
+        );
+
+    color: var(--navy);
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 1250px;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+
+/* ==================================================
+   GENERAL TYPOGRAPHY
+   ================================================== */
+
+h1, h2, h3, h4, p, label {
+    color: var(--navy);
+}
+
+h1, h2, h3 {
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    font-weight: 800;
+}
+
+p {
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   OFFICIAL CUSTOM LOGO
+   ================================================== */
+
+.pg-logo {
+    display: inline-block;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    vertical-align: middle;
+    border-radius: 12px;
+}
+
+.pg-logo-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--lavender);
+    color: var(--navy);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+
+/* ==================================================
+   NAVIGATION BAR
+   ================================================== */
+
+.pg-navbar {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 82px;
+
+    padding: 15px 32px;
+    margin-bottom: 35px;
+
+    background: rgba(233, 232, 248, 0.90);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.pg-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -0.7px;
+}
+
+.pg-brand .pg-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.pg-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pg-nav-links a {
+    padding: 12px 21px;
+    border-radius: 30px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.pg-nav-links a:hover,
+.pg-nav-links a.active {
+    background: var(--peach);
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   HERO SECTION
+   ================================================== */
+
+.pg-hero {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 400px;
+    padding: 65px 7%;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(245, 244, 252, 0.98),
+            rgba(233, 232, 248, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 40px;
+
+    box-shadow: var(--shadow);
+}
+
+.pg-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.pg-eyebrow {
+    display: inline-block;
+
+    padding: 9px 16px;
+    margin-bottom: 18px;
+
+    background: rgba(245, 182, 158, 0.35);
+    border: 1px solid rgba(233, 157, 131, 0.25);
+    border-radius: 30px;
+
+    color: #805B52;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.pg-hero h1 {
+    margin: 0 0 20px;
+
+    color: var(--navy);
+    font-size: clamp(34px, 4.5vw, 57px);
+    line-height: 1.13;
+    letter-spacing: -2px;
+}
+
+.pg-hero p {
+    max-width: 570px;
+    margin-bottom: 28px;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.pg-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 24px;
+
+    background: var(--peach);
+    border-radius: 35px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+
+    box-shadow: 0 8px 20px rgba(233, 157, 131, 0.25);
+    transition: all 0.25s ease;
+}
+
+.pg-hero-button:hover {
+    background: var(--peach-dark);
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+
+.pg-hero-button span {
+    font-size: 19px;
+}
+
+
+/* ==================================================
+   HERO LOGO ILLUSTRATION
+   ================================================== */
+
+.pg-orbit {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 235px;
+    height: 235px;
+
+    border: 2px dashed rgba(111, 159, 217, 0.45);
+    border-radius: 50%;
+
+    transform: translateY(-50%);
+    animation: pg-rotate 25s linear infinite;
+}
+
+.pg-orbit-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 150px;
+    height: 150px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #D8E7FC
+    );
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    box-shadow: 0 15px 35px rgba(49, 76, 120, 0.15);
+
+    animation: pg-counter-rotate 25s linear infinite;
+}
+
+.pg-orbit-circle .pg-logo {
+    width: 105px;
+    height: 105px;
+    border-radius: 24px;
+}
+
+.pg-orbit-dot {
+    position: absolute;
+    top: 15px;
+    right: 27px;
+
+    width: 22px;
+    height: 22px;
+
+    background: var(--peach);
+    border: 4px solid white;
+    border-radius: 50%;
+}
+
+.pg-hero-decoration {
+    position: absolute;
+    right: -90px;
+    bottom: -130px;
+
+    width: 300px;
+    height: 300px;
+
+    background: rgba(245, 182, 158, 0.2);
+    border-radius: 50%;
+    filter: blur(3px);
+}
+
+@keyframes pg-rotate {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+@keyframes pg-counter-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+
+/* ==================================================
+   SECTION HEADINGS
+   ================================================== */
+
+.pg-section-heading {
+    text-align: center;
+    padding: 65px 15px 30px;
+}
+
+.pg-section-heading .pg-eyebrow {
+    margin-bottom: 12px;
+}
+
+.pg-section-heading h2 {
+    margin: 0 0 12px;
+
+    color: var(--navy);
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: -1px;
+}
+
+.pg-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.pg-analyzer-heading {
+    padding-top: 55px;
+}
+
+.pg-analyzer-logo {
+    margin-bottom: 16px;
+}
+
+.pg-analyzer-logo .pg-logo {
+    width: 65px;
+    height: 65px;
+}
+
+
+/* ==================================================
+   FEATURE CARDS
+   ================================================== */
+
+.pg-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 220px;
+    padding: 30px 25px;
+
+    background: rgba(233, 232, 248, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.pg-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 45px rgba(49, 76, 120, 0.18);
+}
+
+.pg-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 20px;
+
+    background: rgba(245, 182, 158, 0.35);
+    border-radius: 18px;
+}
+
+.pg-card-icon .pg-logo {
+    width: 43px;
+    height: 43px;
+}
+
+.pg-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.pg-card p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   ANALYZER PANEL
+   ================================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(233, 232, 248, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+}
+
+.pg-input-heading {
+    margin-bottom: 16px;
+
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   INPUT FIELDS
+   ================================================== */
+
+div[data-testid="stTextInput"] input {
+    min-height: 52px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(111, 159, 217, 0.35);
+    border-radius: 15px;
+
+    color: var(--navy);
+    font-size: 15px;
+}
+
+div[data-testid="stTextInput"] input:focus {
+    border-color: var(--blue-dark);
+    box-shadow: 0 0 0 3px rgba(141, 185, 240, 0.2);
+}
+
+div[data-testid="stTextInput"] input::placeholder {
+    color: #8B96A8;
+}
+
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.stButton > button {
+    min-height: 49px;
+
+    background: var(--peach);
+    border: 1px solid rgba(233, 157, 131, 0.3);
+    border-radius: 30px;
+
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+
+    box-shadow: 0 7px 17px rgba(233, 157, 131, 0.2);
+
+    transition: all 0.25s ease;
+}
+
+.stButton > button:hover {
+    background: var(--peach-dark);
+    border-color: var(--peach-dark);
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   CAPTIONS AND STREAMLIT TEXT
+   ================================================== */
+
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    color: var(--navy);
+}
+
+[data-testid="stMarkdownContainer"] h3 {
+    color: var(--navy);
+}
+
+
+/* ==================================================
+   RESULTS
+   ================================================== */
+
+.pg-result-heading {
+    padding: 25px 0 15px;
+}
+
+.pg-result-heading h2 {
+    color: var(--navy);
+    font-size: 29px;
+    font-weight: 850;
+}
+
+[data-testid="stMetric"] {
+    padding: 20px;
+
+    background: rgba(233, 232, 248, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--navy);
+    font-weight: 850;
+}
+
+
+/* ==================================================
+   PROGRESS BAR
+   ================================================== */
+
+div[data-testid="stProgress"] > div {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+}
+
+div[data-testid="stProgress"] > div > div {
+    background: var(--peach);
+    border-radius: 30px;
+}
+
+
+/* ==================================================
+   ALERTS
+   ================================================== */
+
+div[data-testid="stAlert"] {
+    border-radius: 15px;
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+.pg-footer {
+    margin-top: 65px;
+    padding: 35px 15px 25px;
+
+    text-align: center;
+
+    background: rgba(233, 232, 248, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+}
+
+.pg-footer-icon {
+    margin-bottom: 8px;
+}
+
+.pg-footer-icon .pg-logo {
+    width: 55px;
+    height: 55px;
+}
+
+.pg-footer h3 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 22px;
+}
+
+.pg-footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.pg-footer p span {
+    color: var(--peach-dark);
+}
+
+.pg-footer-line {
+    width: 65px;
+    height: 3px;
+
+    margin: 18px auto;
+
+    background: var(--peach);
+    border-radius: 10px;
+}
+
+.pg-footer small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .pg-hero {
+        padding: 50px 6%;
+    }
+
+    .pg-orbit {
+        right: 4%;
+        width: 180px;
+        height: 180px;
+    }
+
+    .pg-orbit-circle {
+        width: 115px;
+        height: 115px;
+    }
+
+    .pg-orbit-circle .pg-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .pg-hero-content {
+        max-width: 65%;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .block-container {
+        padding: 1rem;
+    }
+
+    .pg-navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        border-radius: 25px;
+    }
+
+    .pg-brand {
+        font-size: 21px;
+    }
+
+    .pg-nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .pg-nav-links a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .pg-hero {
+        min-height: 390px;
+        padding: 40px 25px;
+    }
+
+    .pg-hero-content {
+        max-width: 100%;
+    }
+
+    .pg-hero h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .pg-hero p {
+        font-size: 14px;
+    }
+
+    .pg-orbit {
+        display: none;
+    }
+
+    .pg-section-heading {
+        padding-top: 45px;
+    }
+
+    .pg-card {
+        min-height: 190px;
+        margin-bottom: 15px;
+    }
+
+    .pg-footer {
+        margin-top: 40px;
+    }
+}
+
+
+/* ==================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
