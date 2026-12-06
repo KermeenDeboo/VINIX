@@ -1,0 +1,2001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WebShield | Website Security Intelligence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   GLOBAL DESIGN
+===================================== */
+
+:root {
+    --black: #05020C;
+    --plum: #472549;
+    --blue: #2723EC;
+    --violet: #7F5F7B;
+    --light: #D9D7DC;
+
+    --cyan: #35BFFF;
+    --pink: #C33DAE;
+
+    --glass: rgba(71, 37, 73, .32);
+    --border: rgba(217, 215, 220, .16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: var(--light);
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(ellipse at 38% 12%, rgba(137, 34, 119, .55), transparent 36%),
+        radial-gradient(ellipse at 80% 50%, rgba(39, 35, 236, .30), transparent 42%),
+        radial-gradient(ellipse at 15% 65%, rgba(71, 37, 73, .30), transparent 40%),
+        var(--black);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 125px 7% 100px;
+    animation: pageIn .45s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg,
+        var(--cyan),
+        #7772FF,
+        var(--pink)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    background: rgba(255,255,255,.055);
+
+    color: var(--light);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.section-title {
+    margin-bottom: 14px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 700;
+    text-align: center;
+}
+
+.section-description {
+    max-width: 650px;
+    margin: 0 auto 45px;
+
+    color: #aaa5bb;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =====================================
+   SINGLE FLOATING NAVIGATION
+===================================== */
+
+.top-nav {
+    position: fixed !important;
+    top: 22px !important;
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    z-index: 10000 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: max-content;
+    max-width: calc(100vw - 24px);
+
+    padding: 9px;
+
+    border: 1px solid rgba(217,215,220,.20);
+    border-radius: 50px;
+
+    background: rgba(71,37,73,.48);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.25),
+        inset 0 1px 1px rgba(255,255,255,.08);
+
+    transition: box-shadow .3s ease;
+}
+
+.top-nav:hover {
+    box-shadow:
+        0 0 18px rgba(53,191,255,.25),
+        0 0 35px rgba(81,76,245,.30),
+        0 8px 30px rgba(0,0,0,.3);
+}
+
+.top-nav button {
+    padding: 11px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    color: var(--light);
+    background: transparent;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        transform .25s ease,
+        color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.top-nav button:hover {
+    color: #fff;
+    transform: scale(1.13);
+
+    background: linear-gradient(
+        110deg,
+        rgba(53,191,255,.35),
+        rgba(39,35,236,.45),
+        rgba(195,61,174,.35)
+    );
+
+    box-shadow:
+        0 0 12px rgba(53,191,255,.3),
+        0 0 22px rgba(81,76,245,.35);
+}
+
+.top-nav button.active {
+    color: white;
+    background: rgba(217,215,220,.20);
+
+    box-shadow:
+        0 0 15px rgba(127,95,123,.18);
+}
+
+
+/* =====================================
+   HERO HEADER
+===================================== */
+
+.hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 90px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+
+    color: white;
+    font-size: 23px;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--pink)
+    );
+
+    box-shadow: 0 0 25px rgba(81,76,245,.45);
+}
+
+.brand span {
+    color: var(--pink);
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 16px 25px;
+
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.primary-btn {
+    color: white;
+    border: none;
+
+    background: linear-gradient(
+        105deg,
+        var(--cyan),
+        #514CF5,
+        var(--pink)
+    );
+
+    box-shadow: 0 8px 25px rgba(81,76,245,.25);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(81,76,245,.55);
+}
+
+.secondary-btn {
+    color: white;
+    border: 1px solid rgba(217,215,220,.35);
+    background: rgba(255,255,255,.045);
+}
+
+.secondary-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(53,191,255,.10);
+    box-shadow: 0 0 18px rgba(53,191,255,.15);
+}
+
+
+/* =====================================
+   HOME HERO
+===================================== */
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: 55px;
+
+    min-height: 590px;
+}
+
+.hero-copy h1 {
+    margin: 35px 0 25px;
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(43px, 5.4vw, 76px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -3px;
+}
+
+.hero-copy p {
+    max-width: 620px;
+
+    color: #b9b2ca;
+
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 32px;
+}
+
+
+/* =====================================
+   WEB SECURITY CENTER PREVIEW
+===================================== */
+
+.security-window {
+    position: relative;
+    overflow: hidden;
+
+    padding: 0;
+
+    border: 1px solid rgba(143,112,255,.48);
+    border-radius: 25px;
+
+    background:
+        linear-gradient(145deg, rgba(34,20,66,.96), rgba(8,5,24,.98));
+
+    box-shadow:
+        0 0 45px rgba(39,35,236,.22),
+        0 25px 70px rgba(0,0,0,.35);
+}
+
+.window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 23px;
+
+    border-bottom: 1px solid var(--border);
+    background: rgba(127,95,123,.12);
+}
+
+.window-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.window-brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--pink));
+}
+
+.system-status {
+    color: #7eeacb;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.system-status::before {
+    content: "";
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 8px;
+
+    border-radius: 50%;
+    background: #57e5b5;
+    box-shadow: 0 0 10px #57e5b5;
+}
+
+.window-content {
+    padding: 30px 25px;
+}
+
+.small-label {
+    color: #a9a0d4;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.window-content h3 {
+    margin: 12px 0 7px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+}
+
+.window-subtitle {
+    color: #aaa5bb;
+    font-size: 11px;
+}
+
+.score-preview {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 28px;
+    padding: 23px;
+
+    border: 1px solid rgba(143,112,255,.25);
+    border-radius: 17px;
+
+    background: rgba(39,35,236,.12);
+}
+
+.score-ring {
+    display: grid;
+    place-items: center;
+
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+
+    border: 7px solid var(--cyan);
+    border-right-color: rgba(53,191,255,.25);
+
+    border-radius: 50%;
+
+    color: white;
+    font-size: 26px;
+    font-weight: 800;
+
+    box-shadow: 0 0 22px rgba(53,191,255,.12);
+}
+
+.score-ring small {
+    color: #aaa5bb;
+    font-size: 9px;
+}
+
+.score-details strong {
+    display: block;
+    margin-bottom: 8px;
+
+    color: white;
+    font-size: 14px;
+}
+
+.score-details p {
+    color: #aaa5bb;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.example-note {
+    margin-top: 12px;
+    color: #72e7bd;
+    font-size: 9px;
+}
+
+.check-preview {
+    margin-top: 25px;
+    padding: 20px;
+
+    border: 1px solid rgba(217,215,220,.10);
+    border-radius: 16px;
+
+    background: rgba(0,0,0,.30);
+}
+
+.check-preview-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.check-preview-heading span {
+    color: #a99bda;
+    font-size: 8px;
+    font-weight: 400;
+}
+
+.preview-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 13px 0;
+
+    border-top: 1px solid rgba(255,255,255,.07);
+
+    color: #d9d7dc;
+    font-size: 10px;
+}
+
+.preview-check span:last-child {
+    color: #75e8bd;
+    font-size: 9px;
+}
+
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.features-section {
+    padding: 110px 0 60px;
+    scroll-margin-top: 110px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(71,37,73,.38),
+        rgba(12,8,31,.72)
+    );
+
+    transition: .3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(53,191,255,.45);
+
+    box-shadow:
+        0 0 25px rgba(39,35,236,.16),
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 22px;
+
+    border-radius: 14px;
+
+    color: white;
+    font-size: 20px;
+
+    background: linear-gradient(135deg, var(--blue), var(--pink));
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+}
+
+.feature-card p {
+    color: #aaa5bb;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =====================================
+   SCANNER PAGE
+===================================== */
+
+.page-heading {
+    margin: 15px auto 45px;
+    text-align: center;
+}
+
+.page-heading h1 {
+    margin: 20px 0 12px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+}
+
+.page-heading p {
+    color: #aaa5bb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.scanner-card {
+    max-width: 850px;
+    margin: 0 auto;
+
+    padding: 38px;
+
+    border: 1px solid rgba(143,112,255,.35);
+    border-radius: 24px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(71,37,73,.40),
+        rgba(12,8,31,.85)
+    );
+
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.scanner-card h2 {
+    margin-bottom: 12px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+}
+
+.scanner-card > p {
+    margin-bottom: 25px;
+    color: #aaa5bb;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.url-label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #e8e3f2;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.url-input {
+    width: 100%;
+    padding: 17px 19px;
+
+    outline: none;
+
+    border: 1px solid rgba(217,215,220,.2);
+    border-radius: 13px;
+
+    color: white;
+    background: rgba(0,0,0,.28);
+
+    font-size: 13px;
+
+    transition: .3s ease;
+}
+
+.url-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(53,191,255,.12);
+}
+
+.url-input::placeholder {
+    color: #777187;
+}
+
+.scan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.scan-message {
+    min-height: 22px;
+    margin-top: 20px;
+
+    color: #aaa5bb;
+    font-size: 12px;
+}
+
+.scan-message.error {
+    color: #ff8585;
+}
+
+.scan-message.success {
+    color: #72e7bd;
+}
+
+.scan-note {
+    margin-top: 25px;
+    padding: 15px;
+
+    border-left: 3px solid var(--violet);
+    border-radius: 5px;
+
+    color: #aaa5bb;
+    background: rgba(127,95,123,.10);
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.dashboard-heading h1 {
+    margin-top: 15px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+.dashboard-heading p {
+    margin-top: 9px;
+    color: #aaa5bb;
+    font-size: 12px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(71,37,73,.34),
+        rgba(12,8,31,.78)
+    );
+}
+
+.stat-card span {
+    color: #aaa5bb;
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    margin-top: 13px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 35px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.4fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    min-width: 0;
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: rgba(16,10,34,.78);
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: block;
+    width: 100%;
+    padding: 16px;
+
+    text-align: left;
+
+    border: 1px solid rgba(217,215,220,.10);
+    border-radius: 13px;
+
+    color: white;
+    background: rgba(255,255,255,.035);
+
+    transition: .25s ease;
+}
+
+.history-item:hover,
+.history-item.selected {
+    border-color: rgba(53,191,255,.45);
+    background: rgba(39,35,236,.16);
+    box-shadow: 0 0 16px rgba(39,35,236,.10);
+}
+
+.history-url {
+    display: block;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+
+    color: #aaa5bb;
+    font-size: 9px;
+}
+
+.history-score {
+    color: #73e8bd;
+}
+
+.empty-state {
+    padding: 35px 15px;
+
+    color: #aaa5bb;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.result-url {
+    overflow-wrap: anywhere;
+
+    margin: -5px 0 20px;
+
+    color: #aaa5bb;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.result-overview {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-bottom: 25px;
+    padding: 20px;
+
+    border: 1px solid rgba(143,112,255,.23);
+    border-radius: 15px;
+
+    background: rgba(39,35,236,.12);
+}
+
+.result-score {
+    display: grid;
+    place-items: center;
+
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+
+    border: 6px solid var(--cyan);
+    border-radius: 50%;
+
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.result-score small {
+    color: #aaa5bb;
+    font-size: 9px;
+}
+
+.result-overview h3 {
+    margin-bottom: 8px;
+
+    color: white;
+    font-size: 15px;
+}
+
+.result-overview p {
+    color: #aaa5bb;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.result-table th,
+.result-table td {
+    padding: 15px 10px;
+
+    border-bottom: 1px solid rgba(255,255,255,.07);
+
+    font-size: 11px;
+    text-align: left;
+}
+
+.result-table th {
+    color: #aaa5bb;
+    font-weight: 500;
+}
+
+.result-table td {
+    color: #e2ddeb;
+}
+
+.pass {
+    color: #73e8bd !important;
+}
+
+.fail {
+    color: #ff8989 !important;
+}
+
+.na {
+    color: #aaa5bb !important;
+}
+
+.server-info {
+    margin-top: 22px;
+    padding: 15px;
+
+    border-radius: 12px;
+
+    color: #aaa5bb;
+    background: rgba(255,255,255,.035);
+
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.server-info strong {
+    color: white;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    padding: 35px 7%;
+
+    border-top: 1px solid rgba(217,215,220,.10);
+
+    color: #888298;
+    background: rgba(5,2,12,.7);
+
+    font-size: 10px;
+    text-align: center;
+}
+
+.site-footer span {
+    color: var(--pink);
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width: 1050px) {
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .security-window {
+        max-width: 700px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+
+    .page {
+        padding: 110px 5% 70px;
+    }
+
+    .hero-header {
+        margin-bottom: 60px;
+    }
+
+    .hero-copy h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .scanner-card {
+        padding: 25px;
+    }
+
+    .score-preview {
+        gap: 15px;
+        padding: 16px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .top-nav {
+        top: 12px !important;
+        gap: 2px;
+        padding: 6px;
+    }
+
+    .top-nav button {
+        padding: 9px 11px;
+        font-size: 9px;
+    }
+
+    .page {
+        padding-top: 90px;
+    }
+
+    .hero-header {
+        align-items: flex-start;
+    }
+
+    .hero-header > .primary-btn {
+        padding: 12px 14px;
+        font-size: 9px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .score-ring {
+        width: 75px;
+        height: 75px;
+        font-size: 21px;
+    }
+
+    .result-overview {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .result-table th,
+    .result-table td {
+        padding: 12px 6px;
+        font-size: 9px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     ONLY ONE FLOATING NAVIGATION BAR
+===================================== -->
+
+<nav class="top-nav">
+
+    <button class="active"
+            data-page="home"
+            onclick="showPage('home')">
+        Home
+    </button>
+
+    <button data-page="scanner"
+            onclick="showPage('scanner')">
+        Scanner
+    </button>
+
+    <button data-page="dashboard"
+            onclick="showPage('dashboard')">
+        Dashboard
+    </button>
+
+    <button data-page="features"
+            onclick="showPage('features')">
+        Features
+    </button>
+
+</nav>
+
+
+<!-- =====================================
+     HOME PAGE
+===================================== -->
+
+<main id="homePage" class="page active">
+
+<div class="container">
+
+    <header class="hero-header">
+
+        <div class="brand">
+            <div class="brand-mark">⌘</div>
+            WebShield<span>.</span>
+        </div>
+
+        <button class="primary-btn"
+                onclick="showPage('scanner')">
+            Start Scanning ↗
+        </button>
+
+    </header>
+
+
+    <section class="hero-layout">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+                Web Security Intelligence
+            </span>
+
+            <h1>
+                WebShield —<br>
+
+                <span class="gradient-text">
+                    Your First Line
+                </span>
+
+                of Website Defense
+            </h1>
+
+            <p>
+                Discover website security weaknesses before they become
+                bigger problems. Assess HTTPS, inspect security headers
+                and review important website configurations with
+                WebShield.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary-btn"
+                        onclick="showPage('scanner')">
+                    Start Your Security Scan ↗
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="showPage('dashboard')">
+                    View Dashboard
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEB SECURITY CENTER PREVIEW -->
+
+        <div class="security-window">
+
+            <div class="window-header">
+
+                <div class="window-brand">
+
+                    <div class="window-brand-icon">⌘</div>
+
+                    WebShield Security Center
+
+                </div>
+
+                <div class="system-status">
+                    SYSTEM ACTIVE
+                </div>
+
+            </div>
+
+
+            <div class="window-content">
+
+                <span class="small-label">
+                    SECURITY OVERVIEW
+                </span>
+
+                <h3>Website Protection</h3>
+
+                <p class="window-subtitle">
+                    Security configuration assessment
+                </p>
+
+
+                <div class="score-preview">
+
+                    <div class="score-ring">
+                        92
+                        <small>/100</small>
+                    </div>
+
+                    <div class="score-details">
+
+                        <strong>Security Score</strong>
+
+                        <p>
+                            Visual preview of the WebShield
+                            security assessment dashboard.
+                        </p>
+
+                        <div class="example-note">
+                            ● Illustrative preview
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="check-preview">
+
+                    <div class="check-preview-heading">
+                        Security Checks
+                        <span>ASSESSMENT</span>
+                    </div>
+
+                    <div class="preview-check">
+                        <span>✓ &nbsp; HTTPS Connection</span>
+                        <span>Example</span>
+                    </div>
+
+                    <div class="preview-check">
+                        <span>✓ &nbsp; Security Headers</span>
+                        <span>Example</span>
+                    </div>
+
+                    <div class="preview-check">
+                        <span>✓ &nbsp; Cookie Protection</span>
+                        <span>Example</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section id="services" class="features-section">
+
+        <h2 class="section-title">
+            Our <span class="gradient-text">Features</span>
+        </h2>
+
+        <p class="section-description">
+            Explore the website security assessment capabilities
+            available in WebShield.
+        </p>
+
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <div class="feature-icon">◇</div>
+
+                <h3>HTTPS Assessment</h3>
+
+                <p>
+                    Check whether a website uses a secure HTTPS
+                    connection to protect data in transit.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">⌕</div>
+
+                <h3>Security Header Analysis</h3>
+
+                <p>
+                    Review important HTTP security headers and
+                    identify missing security configurations.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">▤</div>
+
+                <h3>Cookie Protection</h3>
+
+                <p>
+                    Examine cookie security attributes such as
+                    Secure, HttpOnly and SameSite.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">◉</div>
+
+                <h3>Security Score</h3>
+
+                <p>
+                    View an easy-to-understand score based on
+                    the applicable security checks performed.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">◷</div>
+
+                <h3>Scan History</h3>
+
+                <p>
+                    Keep track of previous assessments and
+                    revisit saved scan results.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-icon">▣</div>
+
+                <h3>Detailed Reports</h3>
+
+                <p>
+                    Review individual security checks, results,
+                    timestamps and server information.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================
+     SCANNER PAGE
+===================================== -->
+
+<main id="scannerPage" class="page">
+
+<div class="container">
+
+    <div class="page-heading">
+
+        <span class="eyebrow">
+            Website Security Assessment
+        </span>
+
+        <h1>
+            Security <span class="gradient-text">Scanner</span>
+        </h1>
+
+        <p>
+            Enter an HTTPS website address to assess its
+            basic security configuration.
+        </p>
+
+    </div>
+
+
+    <section class="scanner-card">
+
+        <h2>Start a Security Scan</h2>
+
+        <p>
+            WebShield checks HTTPS, HTTP security headers
+            and cookie security attributes.
+        </p>
+
+
+        <form id="scanForm">
+
+            <label class="url-label" for="websiteUrl">
+                Website URL
+            </label>
+
+            <input
+                type="url"
+                id="websiteUrl"
+                class="url-input"
+                placeholder="https://example.com"
+                required
+            >
+
+            <div class="scan-actions">
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="scanButton"
+                >
+                    Start Security Scan ↗
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="showPage('dashboard')"
+                >
+                    View Dashboard
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div id="scanMessage" class="scan-message"></div>
+
+
+        <div class="scan-note">
+            <strong>Responsible testing:</strong>
+            Only scan websites that you own or have explicit
+            permission to assess. WebShield performs basic
+            configuration checks and is not a complete
+            penetration-testing tool.
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================
+     DASHBOARD PAGE
+===================================== -->
+
+<main id="dashboardPage" class="page">
+
+<div class="container">
+
+    <div class="dashboard-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                Security Monitoring
+            </span>
+
+            <h1>
+                Your <span class="gradient-text">Dashboard</span>
+            </h1>
+
+            <p>
+                Review your previous website security assessments
+                and detailed scan results.
+            </p>
+
+        </div>
+
+        <button class="primary-btn"
+                onclick="showPage('scanner')">
+            New Security Scan ↗
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Scans</span>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Issues Identified</span>
+            <h2>{{ issues }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Saved Assessments</span>
+            <h2>{{ total }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY AND DETAILS -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- SCAN HISTORY -->
+
+        <section class="panel">
+
+            <h2>Scan History</h2>
+
+            <div class="history-list">
+
+                {% if history %}
+
+                    {% for item in history %}
+
+                    <button
+                        class="history-item {% if selected_result and selected_result.id == item.id %}selected{% endif %}"
+                        onclick="openScan({{ item.id }})"
+                    >
+
+                        <span class="history-url">
+                            {{ item.url }}
+                        </span>
+
+                        <span class="history-meta">
+
+                            <span>{{ item.scan_date }}</span>
+
+                            <span class="history-score">
+                                {{ item.score }}/100
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        No scans available yet.<br>
+                        Start your first security scan to
+                        see results here.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- DETAILED RESULTS -->
+
+        <section class="panel">
+
+            <h2>Detailed Scan Results</h2>
+
+            {% if selected_result %}
+
+                <div class="result-url">
+                    {{ selected_result.url }}
+                </div>
+
+
+                <div class="result-overview">
+
+                    <div class="result-score">
+
+                        {{ selected_result.score }}
+
+                        <small>/100</small>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Security Assessment</h3>
+
+                        <p>
+                            {{ selected_result.issues }}
+                            issue(s) identified in this assessment.
+                        </p>
+
+                        <p>
+                            Scan date:
+                            {{ selected_result.scan_date }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <table class="result-table">
+
+                    <thead>
+                        <tr>
+                            <th>Security Check</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for check, passed in selected_result.checks.items() %}
+
+                        <tr>
+
+                            <td>{{ check }}</td>
+
+                            <td>
+
+                                {% if passed is sameas true %}
+
+                                    <span class="pass">✓ Passed</span>
+
+                                {% elif passed is sameas false %}
+
+                                    <span class="fail">✕ Missing</span>
+
+                                {% else %}
+
+                                    <span class="na">Not detected</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="server-info">
+                    <strong>Server Information:</strong>
+                    {{ selected_result.server }}
+                </div>
+
+
+            {% else %}
+
+                <div class="empty-state">
+                    Detailed results will appear here
+                    after you complete your first scan.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</div>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="site-footer">
+
+    WebShield — Website Security Testing & Vulnerability Assessment Tool.
+
+    <br><br>
+
+    Built for learning and authorized security assessment.
+
+    <br><br>
+
+    <span>Stay Secure. Stay Protected.</span>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* -------------------------------------
+   PAGE NAVIGATION
+------------------------------------- */
+
+const pages = {
+    home: document.getElementById("homePage"),
+    scanner: document.getElementById("scannerPage"),
+    dashboard: document.getElementById("dashboardPage")
+};
+
+const navButtons = document.querySelectorAll(
+    ".top-nav button"
+);
+
+
+function showPage(name) {
+
+    const target = name === "features" ? "home" : name;
+
+    Object.keys(pages).forEach(key => {
+
+        pages[key].classList.toggle(
+            "active",
+            key === target
+        );
+
+    });
+
+    navButtons.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.page === name
+        );
+
+    });
+
+    if (name === "features") {
+
+        setTimeout(() => {
+
+            document.getElementById("services").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 100);
+
+    } else {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+}
+
+
+/* -------------------------------------
+   RESTORE PAGE FROM URL
+------------------------------------- */
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("view") === "dashboard") {
+
+    showPage("dashboard");
+
+} else if (params.get("view") === "scanner") {
+
+    showPage("scanner");
+
+} else {
+
+    showPage("home");
+
+}
+
+
+/* -------------------------------------
+   OPEN SAVED SCAN
+------------------------------------- */
+
+function openScan(id) {
+
+    window.location.href =
+        "/?scan_id=" + encodeURIComponent(id) +
+        "&view=dashboard";
+
+}
+
+
+/* -------------------------------------
+   WEBSITE SCAN
+------------------------------------- */
+
+const scanForm = document.getElementById("scanForm");
+
+if (scanForm) {
+
+    scanForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const url = document
+            .getElementById("websiteUrl")
+            .value
+            .trim();
+
+        const button = document.getElementById("scanButton");
+        const message = document.getElementById("scanMessage");
+
+        button.disabled = true;
+        button.textContent = "Scanning...";
+
+        message.className = "scan-message";
+        message.textContent = "Assessing website security configurations...";
+
+        try {
+
+            const response = await fetch("/scan", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    url: url
+                })
+
+            });
+
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.error || "Unable to complete the scan."
+                );
+
+            }
+
+            message.className = "scan-message success";
+            message.textContent = "Scan completed. Opening detailed results...";
+
+            window.location.href =
+                "/?scan_id=" + encodeURIComponent(result.id) +
+                "&view=dashboard";
+
+
+        } catch (error) {
+
+            message.className = "scan-message error";
+            message.textContent = error.message;
+
+            button.disabled = false;
+            button.textContent = "Start Security Scan ↗";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
