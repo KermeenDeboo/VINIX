@@ -197,7 +197,3 @@ created in the application's working directory.
 -   Stronger SSRF protections, DNS pinning and outbound network
     restrictions before any public deployment.
 -   Authentication and access controls for a multi-user version.
-
-## License
-
-Add an appropriate license file before public distribution.
