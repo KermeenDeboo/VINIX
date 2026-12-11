@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureAudit | Security Assessment</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Ballet&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Background atmosphere -->
+    <div class="background-glow"></div>
+    <div class="light-beam"></div>
+
+    <div class="ambient-line line-one"></div>
+    <div class="ambient-line line-two"></div>
+
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+
+            <span class="logo-mark">S.</span>
+
+            <span>SECUREAUDIT</span>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="#home" class="active">HOME</a>
+
+            <a href="#about">ABOUT</a>
+
+            <a href="#assessment">ASSESSMENT</a>
+
+            <a href="#reports">REPORTS</a>
+
+        </nav>
+
+
+        <a href="#assessment" class="nav-button">
+
+            GET STARTED <span>↗</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <main id="home" class="hero">
+
+
+        <section class="hero-content">
+
+            <p class="eyebrow">
+
+                <span class="eyebrow-line"></span>
+
+                INTELLIGENT SECURITY ASSESSMENT
+
+            </p>
+
+
+            <h1>
+
+                Protect what<br>
+
+                <span>matters</span> most.
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Discover security weaknesses, evaluate potential risks
+                and transform technical findings into meaningful
+                security insights.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a href="#assessment" class="primary-button">
+
+                    START ASSESSMENT <span>↗</span>
+
+                </a>
+
+
+                <a href="#about" class="secondary-button">
+
+                    EXPLORE PLATFORM
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-footer">
+
+                <span class="footer-line"></span>
+
+                <span>SECURITY. CLARITY. CONFIDENCE.</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLOATING OUTLINED BUTTONS -->
+
+        <div class="floating-controls">
+
+            <a href="#about"
+               class="floating-button"
+               aria-label="About">
+
+                ↗
+
+            </a>
+
+
+            <a href="#assessment"
+               class="floating-button"
+               aria-label="Assessment">
+
+                ↓
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =====================================
+         ABOUT SECTION
+    ====================================== -->
+
+    <section id="about" class="information-section">
+
+
+        <div class="section-heading">
+
+            <span>01 — ABOUT SECUREAUDIT</span>
+
+            <span class="section-rule"></span>
+
+        </div>
+
+
+        <h2>
+
+            Security assessment,
+            <span>made clearer.</span>
+
+        </h2>
+
+
+        <p>
+
+            SecureAudit is a security assessment and report generation
+            platform designed to organise findings, identify risk levels
+            and present practical remediation recommendations.
+
+        </p>
+
+
+    </section>
+
+
+    <!-- =====================================
+         NEW ASSESSMENT SECTION
+    ====================================== -->
+
+    <section id="assessment" class="information-section">
+
+
+        <div class="section-heading">
+
+            <span>02 — NEW ASSESSMENT</span>
+
+            <span class="section-rule"></span>
+
+        </div>
+
+
+        <h2>
+
+            Begin your
+            <span>assessment.</span>
+
+        </h2>
+
+
+        <p>
+
+            Record your system details and security findings to create
+            a structured assessment report.
+
+        </p>
+
+
+        <!-- ASSESSMENT FORM -->
+
+        <div id="assessment-form" class="assessment-form">
+
+
+            <div class="form-intro">
+
+                <span>SECURITY EVALUATION</span>
+
+                <h3>Assessment details</h3>
+
+                <p>
+
+                    Enter the system information and record a
+                    security finding.
+
+                </p>
+
+            </div>
+
+
+            <form id="securityAssessment" action="/submit" method="POST">
+
+
+                <div class="form-grid">
+
+
+                    <!-- System Name -->
+
+                    <div class="form-group">
+
+                        <label for="system_name">
+
+                            SYSTEM / APPLICATION NAME
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="system_name"
+                            name="system_name"
+                            placeholder="e.g. Company Website"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Assessment Date -->
+
+                    <div class="form-group">
+
+                        <label for="assessment_date">
+
+                            ASSESSMENT DATE
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="assessment_date"
+                            name="assessment_date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Scope -->
+
+                    <div class="form-group full-width">
+
+                        <label for="scope">
+
+                            ASSESSMENT SCOPE
+
+                        </label>
+
+                        <textarea
+                            id="scope"
+                            name="scope"
+                            rows="3"
+                            placeholder="Describe the system or components assessed..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Finding Title -->
+
+                    <div class="form-group full-width">
+
+                        <label for="finding_title">
+
+                            FINDING TITLE
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="finding_title"
+                            name="finding_title"
+                            placeholder="e.g. Weak Password Policy"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Description -->
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+
+                            FINDING DESCRIPTION
+
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe the identified security weakness..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Severity -->
+
+                    <div class="form-group">
+
+                        <label for="severity">
+
+                            SEVERITY LEVEL
+
+                        </label>
+
+                        <select
+                            id="severity"
+                            name="severity"
+                            required
+                        >
+
+                            <option value="">Select severity</option>
+
+                            <option value="Critical">Critical</option>
+
+                            <option value="High">High</option>
+
+                            <option value="Medium">Medium</option>
+
+                            <option value="Low">Low</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Recommendation -->
+
+                    <div class="form-group full-width">
+
+                        <label for="recommendation">
+
+                            REMEDIATION RECOMMENDATION
+
+                        </label>
+
+                        <textarea
+                            id="recommendation"
+                            name="recommendation"
+                            rows="4"
+                            placeholder="Suggest how this issue can be resolved..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button type="submit" class="primary-button">
+
+                    SUBMIT ASSESSMENT <span>↗</span>
+
+                </button>
+
+
+                <p id="formMessage" class="form-message"></p>
+
+
+            </form>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         REPORTS SECTION
+    ====================================== -->
+
+    <section id="reports" class="information-section">
+
+
+        <div class="section-heading">
+
+            <span>03 — REPORTS</span>
+
+            <span class="section-rule"></span>
+
+        </div>
+
+
+        <h2>
+
+            Your findings.
+            <span>Structured.</span>
+
+        </h2>
+
+
+        <p>
+
+            View assessment summaries and download your
+            security assessment reports.
+
+        </p>
+
+
+        <p class="total-assessments">
+
+            Total assessments: {{ total_assessments }}
+
+        </p>
+
+
+        {% if assessments %}
+
+            <div class="report-list">
+
+                {% for assessment in assessments %}
+
+                    <div class="report-item">
+
+                        <div class="report-info">
+
+                            <h3>{{ assessment['system_name'] }}</h3>
+
+                            <p>{{ assessment['finding_title'] }}</p>
+
+                            <span>
+
+                                Date: {{ assessment['assessment_date'] }}
+                                | Severity: {{ assessment['severity'] }}
+                                | Risk: {{ assessment['risk_score'] }}/10
+
+                            </span>
+
+                        </div>
+
+
+                        <a
+                            href="{{ url_for('download_report', assessment_id=assessment['id']) }}"
+                            class="report-download"
+                        >
+
+                            DOWNLOAD PDF ↗
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-reports">
+
+                <p>No assessment reports generated yet.</p>
+
+            </div>
+
+        {% endif %}
+
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <span>SECUREAUDIT</span>
+
+        <span>SECURITY ASSESSMENT REPORT GENERATOR</span>
+
+        <span>© 2026</span>
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>
